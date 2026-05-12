@@ -3,44 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financeiro Euro | Gestão de Gastos</title>
+    <title>Financeiro Euro Pro | Ultra Compact</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primaria: #6366f1; --fundo: #0f172a; --card: #1e293b;
-            --texto: #f8fafc; --sucesso: #10b981; --erro: #f43f5e; --alerta: #fbbf24;
+            --texto: #f8fafc; --sucesso: #10b981; --erro: #f43f5e;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background-color: var(--fundo); color: var(--texto); padding: 20px; display: flex; justify-content: center; }
-        .container { width: 100%; max-width: 450px; }
+        
+        body { 
+            background-color: var(--fundo); 
+            color: var(--texto); 
+            padding: 15px; 
+            min-height: 100vh;
+        }
 
-        /* Dashboard de Valores */
-        .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
-        .card-valor { padding: 20px; border-radius: 20px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-        .bg-saldo { background: linear-gradient(135deg, #6366f1, #a855f7); grid-column: span 2; }
+        .container { 
+            width: 100%; 
+            max-width: 100%; /* Full Screen */
+            margin: 0 auto;
+        }
+
+        /* Dashboard Compacto */
+        .dash-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 10px; 
+            margin-bottom: 15px; 
+        }
+        .card-valor { 
+            padding: 12px; 
+            border-radius: 12px; 
+            text-align: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+        }
+        .bg-saldo { background: linear-gradient(135deg, #6366f1, #a855f7); }
         .bg-gastos { background: rgba(244, 63, 94, 0.1); border: 1px solid var(--erro); }
         .bg-extra { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--sucesso); }
         
-        .valor-principal { font-size: 2rem; font-weight: 700; }
-        .valor-menor { font-size: 1.2rem; font-weight: 700; color: var(--erro); }
+        /* Fontes Menores no Dashboard */
+        .label-topo { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; margin-bottom: 2px; }
+        .valor-principal { font-size: 1.4rem; font-weight: 700; }
+        .valor-menor { font-size: 1.1rem; font-weight: 700; }
 
-        /* Cards de Ação */
-        .card { background: var(--card); padding: 20px; border-radius: 15px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.05); }
-        h3 { font-size: 0.85rem; margin-bottom: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
-
-        .input-group { display: flex; flex-direction: column; gap: 10px; }
-        input, select {
-            background: #0f172a; border: 1px solid #334155; padding: 12px;
-            border-radius: 10px; color: white; font-size: 14px; outline: none;
+        /* Layout Multi-Coluna */
+        .main-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
         }
 
-        button { cursor: pointer; border: none; font-weight: 700; transition: 0.2s; border-radius: 10px; }
-        .btn-acao { background: var(--primaria); color: white; padding: 12px; width: 100%; }
-        .btn-del { background: rgba(244, 63, 94, 0.15); color: var(--erro); padding: 5px 10px; font-size: 11px; }
-        .item-lista { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #334155; }
+        .card { 
+            background: var(--card); 
+            padding: 15px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            height: fit-content;
+        }
+
+        h3 { font-size: 0.75rem; margin-bottom: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; display: flex; justify-content: space-between; }
+
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        input, select {
+            background: #0f172a; border: 1px solid #334155; padding: 10px;
+            border-radius: 8px; color: white; font-size: 13px; outline: none;
+        }
+
+        button { cursor: pointer; border: none; font-weight: 700; transition: 0.2s; border-radius: 8px; }
+        .btn-acao { background: var(--primaria); color: white; padding: 10px; width: 100%; font-size: 13px; }
+        .btn-del { background: rgba(244, 63, 94, 0.15); color: var(--erro); padding: 4px 8px; font-size: 10px; }
+        
+        .item-lista { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #334155; }
+        .item-lista:last-child { border-bottom: none; }
         
         .val-in { color: var(--sucesso); }
         .val-out { color: var(--erro); }
+
+        /* Scrollbars customizadas */
+        .scroll-area { max-height: 400px; overflow-y: auto; padding-right: 5px; }
+        .scroll-area::-webkit-scrollbar { width: 4px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
     </style>
 </head>
 <body>
@@ -48,51 +91,63 @@
 <div class="container">
     <div class="dash-grid">
         <div class="card-valor bg-saldo">
-            <p style="font-size: 12px; opacity: 0.9;">SALDO DISPONÍVEL</p>
+            <p class="label-topo">Saldo Disponível</p>
             <div class="valor-principal" id="saldo-texto">0,00 €</div>
         </div>
-        <div class="card-valor bg-gastos">
-            <p style="font-size: 11px; color: var(--erro);">TOTAL GASTO</p>
-            <div class="valor-menor" id="gastos-texto">0,00 €</div>
-        </div>
         <div class="card-valor bg-extra">
-            <p style="font-size: 11px; color: var(--sucesso);">ENTRADAS</p>
-            <div class="valor-menor" id="entradas-texto" style="color: var(--sucesso);">0,00 €</div>
+            <p class="label-topo" style="color: var(--sucesso);">Entradas</p>
+            <div class="valor-menor val-in" id="entradas-texto">0,00 €</div>
+        </div>
+        <div class="card-valor bg-gastos">
+            <p class="label-topo" style="color: var(--erro);">Saídas</p>
+            <div class="valor-menor val-out" id="gastos-texto">0,00 €</div>
         </div>
     </div>
 
-    <div class="card">
-        <h3>1. Gerir Categorias</h3>
-        <div class="input-group">
-            <input type="text" id="cat-nome" placeholder="Ex: Renda, Compras...">
-            <select id="cat-tipo">
-                <option value="saida">Saída (-)</option>
-                <option value="entrada">Entrada (+)</option>
-            </select>
-            <button class="btn-acao" id="btn-add-cat">Criar Categoria</button>
-        </div>
-        <div id="lista-categorias" style="margin-top: 10px;"></div>
-    </div>
+    <div class="main-layout">
+        <div class="col">
+            <div class="card">
+                <h3>1. Categorias</h3>
+                <div class="input-group">
+                    <input type="text" id="cat-nome" placeholder="Nome (Ex: Supermercado)">
+                    <select id="cat-tipo">
+                        <option value="saida">Saída (-)</option>
+                        <option value="entrada">Entrada (+)</option>
+                    </select>
+                    <button class="btn-acao" id="btn-add-cat">Criar</button>
+                </div>
+                <div id="lista-categorias" class="scroll-area" style="margin-top: 10px; max-height: 150px;"></div>
+            </div>
 
-    <div class="card">
-        <h3>2. Novo Lançamento</h3>
-        <div class="input-group">
-            <select id="select-cat"><option value="">Aguardando categorias...</option></select>
-            <input type="number" id="valor-num" placeholder="Valor em €">
-            <button class="btn-acao" id="btn-add-lan" style="background: var(--sucesso);">Lançar Valor</button>
+            <div class="card" style="margin-top: 15px;">
+                <h3>2. Lançar Valor</h3>
+                <div class="input-group">
+                    <select id="select-cat"><option value="">Aguardando...</option></select>
+                    <input type="number" id="valor-num" placeholder="Valor €">
+                    <button class="btn-acao" id="btn-add-lan" style="background: var(--sucesso);">Lançar</button>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <div class="card">
-        <h3>Histórico Recente</h3>
-        <div id="historico-corpo"></div>
+        <div class="col">
+            <div class="card">
+                <h3>Resumo por Categoria <span>Total</span></h3>
+                <div id="lista-resumo-categorias" class="scroll-area"></div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card">
+                <h3>Histórico Detalhado</h3>
+                <div id="historico-corpo" class="scroll-area"></div>
+            </div>
+        </div>
     </div>
 </div>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        
-        let dados = JSON.parse(localStorage.getItem('financas_euro_v1')) || {
+        let dados = JSON.parse(localStorage.getItem('financas_euro_v3')) || {
             saldo: 0, totalSaidas: 0, totalEntradas: 0, categorias: [], transacoes: []
         };
 
@@ -101,52 +156,64 @@
         };
 
         const render = () => {
-            localStorage.setItem('financas_euro_v1', JSON.stringify(dados));
+            localStorage.setItem('financas_euro_v3', JSON.stringify(dados));
 
-            // Atualiza Dashboard
             document.getElementById('saldo-texto').innerText = formatarMoeda(dados.saldo);
             document.getElementById('gastos-texto').innerText = formatarMoeda(dados.totalSaidas);
             document.getElementById('entradas-texto').innerText = formatarMoeda(dados.totalEntradas);
-            
             document.getElementById('saldo-texto').style.color = dados.saldo >= 0 ? 'white' : 'var(--erro)';
 
-            // Atualiza Categorias
             const sel = document.getElementById('select-cat');
             const lCat = document.getElementById('lista-categorias');
             sel.innerHTML = '<option value="">Selecione...</option>';
             lCat.innerHTML = '';
             
+            const totaisPorCat = {};
+
             dados.categorias.forEach((c, i) => {
+                totaisPorCat[c.nome] = 0;
                 sel.innerHTML += `<option value="${i}">${c.nome}</option>`;
-                lCat.innerHTML += `<div class="item-lista">
-                    <span style="font-size:13px">${c.nome} <small>(${c.tipo})</small></span>
-                    <button class="btn-del" onclick="window.excluirCat(${i})">Excluir</button>
-                </div>`;
+                lCat.innerHTML += `
+                    <div class="item-lista">
+                        <span style="font-size:12px">${c.nome}</span>
+                        <button class="btn-del" onclick="window.excluirCat(${i})">✕</button>
+                    </div>`;
             });
 
-            // Atualiza Histórico
             const hCorpo = document.getElementById('historico-corpo');
-            hCorpo.innerHTML = dados.transacoes.length === 0 ? '<p style="font-size:12px;text-align:center;color:#94a3b8">Sem registros.</p>' : '';
+            hCorpo.innerHTML = dados.transacoes.length === 0 ? '<p style="font-size:11px;text-align:center;color:#94a3b8;padding:10px">Vazio.</p>' : '';
             
             dados.transacoes.slice().reverse().forEach((t, i) => {
                 const realIndex = (dados.transacoes.length - 1) - i;
+                if(totaisPorCat.hasOwnProperty(t.nome)) totaisPorCat[t.nome] += t.valor;
+
                 hCorpo.innerHTML += `
                     <div class="item-lista">
                         <div>
-                            <p style="font-size:14px; font-weight:600">${t.nome}</p>
-                            <small style="color:#94a3b8">${t.data}</small>
+                            <p style="font-size:13px; font-weight:600">${t.nome}</p>
+                            <small style="color:#94a3b8; font-size:10px">${t.data}</small>
                         </div>
-                        <div style="display:flex; align-items:center; gap:10px">
-                            <b class="${t.tipo === 'entrada' ? 'val-in' : 'val-out'}">
-                                ${t.tipo === 'entrada' ? '+' : '-'} ${formatarMoeda(t.valor)}
+                        <div style="display:flex; align-items:center; gap:8px">
+                            <b class="${t.tipo === 'entrada' ? 'val-in' : 'val-out'}" style="font-size:13px">
+                                ${formatarMoeda(t.valor)}
                             </b>
                             <button class="btn-del" onclick="window.excluirLan(${realIndex})">✕</button>
                         </div>
                     </div>`;
             });
+
+            const rCat = document.getElementById('lista-resumo-categorias');
+            rCat.innerHTML = '';
+            dados.categorias.forEach(c => {
+                const total = totaisPorCat[c.nome] || 0;
+                rCat.innerHTML += `
+                    <div class="item-lista">
+                        <span style="font-size:13px">${c.nome}</span>
+                        <b class="${c.tipo === 'entrada' ? 'val-in' : 'val-out'}" style="font-size:13px">${formatarMoeda(total)}</b>
+                    </div>`;
+            });
         };
 
-        // FUNÇÕES GLOBAIS
         window.excluirCat = (i) => {
             dados.categorias.splice(i, 1);
             render();
@@ -154,48 +221,34 @@
 
         window.excluirLan = (i) => {
             const t = dados.transacoes[i];
-            if(t.tipo === 'entrada') {
-                dados.saldo -= t.valor;
-                dados.totalEntradas -= t.valor;
-            } else {
-                dados.saldo += t.valor;
-                dados.totalSaidas -= t.valor;
-            }
+            if(t.tipo === 'entrada') { dados.saldo -= t.valor; dados.totalEntradas -= t.valor; }
+            else { dados.saldo += t.valor; dados.totalSaidas -= t.valor; }
             dados.transacoes.splice(i, 1);
             render();
         };
 
-        // BOTÃO ADICIONAR CATEGORIA
         document.getElementById('btn-add-cat').addEventListener('click', () => {
             const n = document.getElementById('cat-nome').value.trim();
             const t = document.getElementById('cat-tipo').value;
-            if(!n) { alert("Dê um nome à categoria!"); return; }
+            if(!n) return;
             dados.categorias.push({nome: n, tipo: t});
             document.getElementById('cat-nome').value = '';
             render();
         });
 
-        // BOTÃO LANÇAR VALOR
         document.getElementById('btn-add-lan').addEventListener('click', () => {
             const idx = document.getElementById('select-cat').value;
             const val = parseFloat(document.getElementById('valor-num').value);
-            
-            if(idx === "" || isNaN(val) || val <= 0) { alert("Selecione a categoria e o valor!"); return; }
+            if(idx === "" || isNaN(val) || val <= 0) return;
 
             const categoria = dados.categorias[idx];
-            if(categoria.tipo === 'entrada') {
-                dados.saldo += val;
-                dados.totalEntradas += val;
-            } else {
-                dados.saldo -= val;
-                dados.totalSaidas += val;
-            }
+            if(categoria.tipo === 'entrada') { dados.saldo += val; dados.totalEntradas += val; }
+            else { dados.saldo -= val; dados.totalSaidas += val; }
 
             dados.transacoes.push({
                 nome: categoria.nome, tipo: categoria.tipo, valor: val,
-                data: new Date().toLocaleDateString('pt-pt')
+                data: new Date().toLocaleDateString('pt-pt', {day:'2-digit', month:'2-digit'}) + ' ' + new Date().toLocaleTimeString('pt-pt', {hour:'2-digit', minute:'2-digit'})
             });
-
             document.getElementById('valor-num').value = '';
             render();
         });
